@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order - SAAN CAFE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar solid-nav">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-mug-hot"></i> SAAN CAFE
+      </a>
+      
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Track Your Order</h1>
+    <p>Follow your delicious food</p>
+  </div>
+
+  <div class="container tracking-page-content mt-4">
+    <div class="tracking-container bg-white shadow-sm">
+      <h2 class="text-center mb-4">Order Status</h2>
+      <p class="text-center order-id-display">Order ID: <strong id="displayOrderId">#-----</strong></p>
+      
+      <!-- Tracking Stepper -->
+      <div class="tracking-stepper mt-5">
+        
+        <div class="step active" id="step1">
+          <div class="step-icon"><i class="fa-solid fa-receipt"></i></div>
+          <div class="step-label">Order Received</div>
+          <p class="step-desc">We have received your order</p>
+        </div>
+        
+        <div class="step-line" id="line1"></div>
+        
+        <div class="step" id="step2">
+          <div class="step-icon"><i class="fa-solid fa-fire-burner"></i></div>
+          <div class="step-label">Preparing Food</div>
+          <p class="step-desc">Chefs are preparing your meal</p>
+        </div>
+        
+        <div class="step-line" id="line2"></div>
+        
+        <div class="step" id="step3">
+          <div class="step-icon"><i class="fa-solid fa-motorcycle"></i></div>
+          <div class="step-label">Out for Delivery</div>
+          <p class="step-desc">Rider is on the way</p>
+        </div>
+        
+        <div class="step-line" id="line3"></div>
+        
+        <div class="step" id="step4">
+          <div class="step-icon"><i class="fa-solid fa-house-chimney-window"></i></div>
+          <div class="step-label">Delivered</div>
+          <p class="step-desc">Enjoy your meal!</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const orderId = localStorage.getItem('lastOrderId');
+      if(orderId) {
+        // Show partial ID
+        document.getElementById('displayOrderId').innerText = '#' + orderId.substring(0,8).toUpperCase();
+        
+        // Fetch order from backend
+        try {
+          // API_URL is defined in script.js
+          const res = await fetch(`${API_URL}/orders/${orderId}`);
+          if (res.ok) {
+            const order = await res.json();
+            updateTrackingUI(order.status);
+          } else {
+            console.error('Failed to fetch order details');
+            document.getElementById('displayOrderId').innerText += ' (Not Found)';
+          }
+        } catch(e) {
+          console.error('Error fetching order:', e);
+        }
+      } else {
+        document.getElementById('displayOrderId').innerText = 'No recent order found.';
+      }
+
+      function updateTrackingUI(status) {
+        // Map backend enums to steps
+        // Enum: ['Order Received', 'Preparing Food', 'Out for Delivery', 'Delivered']
+        let targetStep = 1;
+        if(status === 'Preparing Food') targetStep = 2;
+        if(status === 'Out for Delivery') targetStep = 3;
+        if(status === 'Delivered') targetStep = 4;
+
+        // Reset steps first (just in case)
+        for(let i = 1; i <= 4; i++) {
+          const stepEl = document.getElementById(`step${i}`);
+          if(stepEl) stepEl.classList.remove('active');
+          if(i < 4) {
+            const lineEl = document.getElementById(`line${i}`);
+            if(lineEl) lineEl.classList.remove('active');
+          }
+        }
+
+        // Activate steps up to target step
+        for(let i = 1; i <= targetStep; i++) {
+          const stepEl = document.getElementById(`step${i}`);
+          if(stepEl) stepEl.classList.add('active');
+          
+          if(i > 1) {
+            const lineEl = document.getElementById(`line${i - 1}`);
+            if(lineEl) lineEl.classList.add('active');
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

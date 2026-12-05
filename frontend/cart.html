@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - SAAN CAFE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar solid-nav">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-mug-hot"></i> SAAN CAFE
+      </a>
+      
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="about.html">About</a>
+        <a href="cart.html" class="cart-icon active">
+          <i class="fa-solid fa-shopping-cart"></i>
+          <span class="cart-count" id="cartCountBadge">0</span>
+        </a>
+      </div>
+      <div class="mobile-toggle"><i class="fa-solid fa-bars"></i></div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Your Cart</h1>
+    <p>Review your selected items</p>
+  </div>
+
+  <div class="container cart-page-content">
+    <div class="cart-layout">
+      <!-- Cart Items -->
+      <div class="cart-items" id="cartItemsContainer">
+        <!-- JS will inject cart items here -->
+        <div class="empty-cart-message">
+          <i class="fa-solid fa-basket-shopping" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+          <h3>Your cart is empty</h3>
+          <p>Explore our menu and add some delicious items!</p>
+          <a href="menu.html" class="btn btn-primary mt-3">Explore Menu</a>
+        </div>
+      </div>
+
+      <!-- Cart Summary -->
+      <div class="cart-summary bg-light-cream">
+        <h3>Order Summary</h3>
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₹0.00</span>
+        </div>
+        <div class="summary-line">
+          <span>Taxes & Fees</span>
+          <span id="cartTaxes">₹0.00</span>
+        </div>
+        <hr>
+        <div class="summary-line total-line">
+          <span>Total</span>
+          <span id="cartTotal">₹0.00</span>
+        </div>
+        
+        <div class="summary-actions mt-4">
+          <a href="order.html" class="btn btn-primary full-width" id="checkoutBtn" style="pointer-events: none; opacity: 0.5;">Proceed to Checkout</a>
+          <a href="menu.html" class="btn btn-outline full-width mt-2">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
